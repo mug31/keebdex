@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'view/daftar_keyboard_page.dart';
 import 'view/detail_keyboard_page.dart';
+import 'view/favorit_page.dart';
 import 'view/tentang_page.dart';
 
 void main() {
@@ -21,6 +22,7 @@ class KeebdexApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/': (context) => const DaftarKeyboardPage(),
+        '/favorit': (context) => const FavoritPage(),
         '/tentang': (context) => const TentangPage(),
       },
       // Halaman detail butuh folder keyboard yang dipilih, jadi rutenya

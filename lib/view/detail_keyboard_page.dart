@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../model/favorit.dart';
 import '../model/keyboard_detail.dart';
+import '../model/keyboard_ringkas.dart';
+import '../service/favorit_toko.dart';
 import '../service/qmk_api.dart';
 import '../theme.dart';
 import '../widget/denah_keyboard.dart';
@@ -21,11 +24,57 @@ class _DetailKeyboardPageState extends State<DetailKeyboardPage> {
   late Future<KeyboardDetail> _detail;
   final ScrollController _gulir = ScrollController();
   int _indeksDenah = 0;
+  bool _favorit = false;
 
   @override
   void initState() {
     super.initState();
     _detail = QmkApi.instance.ambilDetail(widget.folder);
+    _bacaFavorit();
+  }
+
+  Future<void> _bacaFavorit() async {
+    final ada = await FavoritToko.instance.tersimpan(widget.folder);
+    if (mounted) setState(() => _favorit = ada);
+  }
+
+  /// Menambah atau melepas favorit, lalu memberi umpan balik singkat.
+  Future<void> _alihkanFavorit(KeyboardDetail kb) async {
+    final jadiFavorit = await FavoritToko.instance.alihkan(
+      Favorit(
+        folder: widget.folder,
+        nama: kb.nama,
+        // Pabrikan boleh kosong di API, jadi nama merek dari folder dipakai
+        // sebagai gantinya agar baris favorit tidak tampil tanpa keterangan.
+        pembuat: kb.pabrikan ?? KeyboardRingkas.dariFolder(widget.folder).merek,
+      ),
+    );
+    if (!mounted) return;
+
+    setState(() => _favorit = jadiFavorit);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            jadiFavorit
+                ? '${kb.nama} ditambahkan ke favorit'
+                : '${kb.nama} dihapus dari favorit',
+          ),
+          duration: const Duration(seconds: 2),
+          action: jadiFavorit
+              ? SnackBarAction(
+                  label: 'Lihat',
+                  // SnackBar ditutup dulu supaya tidak ikut terbawa ke
+                  // halaman favorit yang baru dibuka.
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                    Navigator.pushNamed(context, '/favorit');
+                  },
+                )
+              : null,
+        ),
+      );
   }
 
   @override
@@ -130,7 +179,7 @@ class _DetailKeyboardPageState extends State<DetailKeyboardPage> {
 
   Widget _bilahAtas(KeyboardDetail? kb) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 20, 14),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
       decoration: const BoxDecoration(color: Warna.permukaan),
       child: Row(
         children: [
@@ -163,6 +212,18 @@ class _DetailKeyboardPageState extends State<DetailKeyboardPage> {
               ],
             ),
           ),
+          // Tombol favorit hanya muncul ketika data keyboard sudah ada,
+          // sebab nama dan pembuatnya ikut disimpan.
+          if (kb != null)
+            IconButton(
+              onPressed: () => _alihkanFavorit(kb),
+              icon: Icon(
+                _favorit ? Icons.favorite : Icons.favorite_border,
+                color: _favorit ? Warna.amber : Warna.teksRedup,
+                size: 22,
+              ),
+              tooltip: _favorit ? 'Hapus dari favorit' : 'Tandai favorit',
+            ),
         ],
       ),
     );

@@ -5,10 +5,19 @@ import '../theme.dart';
 
 /// Satu baris pada daftar keyboard.
 class KartuKeyboard extends StatelessWidget {
-  const KartuKeyboard({super.key, required this.keyboard, required this.onTap});
+  const KartuKeyboard({
+    super.key,
+    required this.keyboard,
+    required this.onTap,
+    this.aksi,
+  });
 
   final KeyboardRingkas keyboard;
   final VoidCallback onTap;
+
+  /// Tombol tambahan di ujung kanan, misalnya tombol hapus pada halaman
+  /// favorit. Kartu tanpa [aksi] tetap sama seperti pada halaman daftar.
+  final Widget? aksi;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +87,10 @@ class KartuKeyboard extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Warna.teksRedup, size: 20),
+            if (aksi != null)
+              aksi!
+            else
+              const Icon(Icons.chevron_right, color: Warna.teksRedup, size: 20),
           ],
         ),
       ),

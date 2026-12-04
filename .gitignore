@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Riwayat sesi lokal dan keluaran build Android
+.claude-history/
+android/build/

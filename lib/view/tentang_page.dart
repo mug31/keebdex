@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
+import '../widget/bilah_atas.dart';
 
 /// Halaman ketiga: identitas pembuat dan sumber data aplikasi.
 class TentangPage extends StatelessWidget {
@@ -12,31 +13,7 @@ class TentangPage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            Container(
-              padding: const EdgeInsets.fromLTRB(12, 10, 20, 14),
-              decoration: const BoxDecoration(color: Warna.permukaan),
-              child: Row(
-                children: [
-                  IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(
-                      Icons.arrow_back,
-                      color: Warna.teks,
-                      size: 22,
-                    ),
-                    tooltip: 'Kembali',
-                  ),
-                  const Text(
-                    'Tentang',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Warna.teks,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            const BilahAtas(judul: 'Tentang'),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),

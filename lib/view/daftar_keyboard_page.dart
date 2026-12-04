@@ -210,6 +210,11 @@ class _DaftarKeyboardPageState extends State<DaftarKeyboardPage> {
                 ),
               ),
               IconButton(
+                onPressed: () => Navigator.pushNamed(context, '/favorit'),
+                icon: const Icon(Icons.favorite_border, color: Warna.teksRedup),
+                tooltip: 'Keyboard favorit',
+              ),
+              IconButton(
                 onPressed: () => Navigator.pushNamed(context, '/tentang'),
                 icon: const Icon(Icons.info_outline, color: Warna.teksRedup),
                 tooltip: 'Tentang aplikasi',
